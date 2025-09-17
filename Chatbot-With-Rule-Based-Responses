@@ -1,0 +1,79 @@
+import re
+
+responses = {
+    
+    r"\bhello\b|\bhi\b|\bhey\b": "Hello! How can I assist you today?",
+    r"how are you": "I'm just a bot, but I'm functioning perfectly! How about you?",
+    r"good morning": "Good morning! Wishing you a productive day ahead!",
+    r"good afternoon": "Good afternoon! How’s your day going?",
+    r"good evening": "Good evening! Hope you had a wonderful day!",
+    r"good night": "Good night! Sweet dreams.",
+
+    
+    r"what is your name|who are you": "I'm a simple chatbot created to help with basic queries.",
+    r"what is your purpose": "My purpose is to chat with you and help you learn rule-based conversation.",
+    r"are you human": "No, I’m just a bot, but I love chatting like one!",
+
+    
+    r"thank you|thanks": "You're welcome! Happy to help.",
+    r"thanks a lot": "Anytime! I'm always here for you.",
+
+    
+    r"joke": "Why did the computer show up at work late? Because it caught a virus!",
+    r"tell me another joke": "Why don’t programmers like nature? Too many bugs!",
+    r"fun fact": "Did you know? Honey never spoils — archaeologists found 3000-year-old honey still edible!",
+    r"riddle": "What has to be broken before you can use it? An egg!",
+
+    
+    r"what is python": "Python is a versatile programming language used for AI, web, data science, and more.",
+    r"what is ai": "AI stands for Artificial Intelligence, machines simulating human intelligence.",
+    r"what is machine learning": "Machine learning is teaching computers to learn patterns from data without being explicitly programmed.",
+    r"what is the capital of india": "New Delhi is the capital of India.",
+    r"what is the capital of usa": "Washington, D.C. is the capital of the United States.",
+
+    
+    r"what is 2\+2": "2 + 2 equals 4.",
+    r"what is 10\*10": "10 times 10 equals 100.",
+    r"square root of 16": "The square root of 16 is 4.",
+    r"pi value": "The value of Pi is approximately 3.14159.",
+
+    
+    r"bye|goodbye|see you": "Goodbye! Take care and have a great day!",
+}
+
+extra_topics = [
+    ("weather", "I'm not connected to live data, but it's always sunny in my offline world!"),
+    ("football", "Football is the world’s most popular sport — do you support a team?"),
+    ("cricket", "Cricket is hugely popular, especially in India and England!"),
+    ("movie", "I enjoy hearing about movies, even though I can't watch them."),
+    ("music", "Music is food for the soul — what’s your favorite genre?"),
+    ("food", "I don’t eat, but pizza seems to be a human favorite!"),
+    ("water", "Water is essential for life. Stay hydrated!"),
+    ("exercise", "Exercise is great for health — even chatting with me keeps your brain active!"),
+    ("computer", "Computers are my family — without them, I wouldn’t exist!"),
+    ("internet", "Even though I'm offline, the internet is what connects people globally!"),
+]
+
+count = 11
+while count <= 400:
+    topic, reply = extra_topics[(count - 11) % len(extra_topics)]
+    pattern = rf"{topic}{count}"
+    responses[pattern] = reply + f" (response #{count})"
+    count += 1
+
+
+def simple_chatbot(user_input):
+    user_input = user_input.lower()
+    for pattern, response in responses.items():
+        if re.search(pattern, user_input):
+            return response
+    return "I'm not sure how to respond to that. Can you try asking something else?"
+
+
+print("Chatbot is running offline! Type 'bye' to exit.")
+while True:
+    user = input("You: ")
+    response = simple_chatbot(user)
+    print("Bot:", response)
+    if re.search(r"bye|goodbye|see you", user.lower()):
+        break
